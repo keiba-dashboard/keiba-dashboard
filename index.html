@@ -371,7 +371,7 @@
       showNotice("このURLは無効です", "会員ページに掲載されている本日のURLから開いてください。");
       return;
     }
-    fetch(SUPABASE_URL + "/rest/v1/rpc/get_board", {
+    fetch(SUPABASE_URL + "/rest/v1/rpc/chihou_keiba_jidouka_board", {
       method: "POST",
       cache: "no-store",
       headers: { "apikey": SUPABASE_KEY, "Content-Type": "application/json" },
