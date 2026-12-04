@@ -3,10 +3,61 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>地方競馬OS 成績ボード</title>
+<title>地方競馬 全レースの予想と結果</title>
+<meta name="description" content="地方競馬の全レースの予想を発走前に公開し、結果と回収率を毎日自動で記録。">
+<link rel="canonical" href="https://keiba-dashboard.github.io/keiba-dashboard/">
+<style>
+  :root { --s-bg:#f6f4ee; --s-surface:#ffffff; --s-ink:#1b1d22; --s-ink2:#5b5a52; --s-faint:#8b8a80; --s-border:#ddd8cb; }
+  @media (prefers-color-scheme: dark) { :root { --s-bg:#10141a; --s-surface:#171c24; --s-ink:#f2efe6; --s-ink2:#a7a99e; --s-faint:#767a84; --s-border:#4a5362; } }
+  html, body { margin: 0; background: var(--s-bg); color: var(--s-ink); font-family: "Libre Franklin", -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif; }
+  .site { max-width: 880px; margin: 0 auto; padding: 28px 16px 4px; }
+  .site .eyebrow { font-size: 12px; letter-spacing: 0.14em; color: var(--s-faint); font-weight: 600; margin: 0 0 6px; }
+  .site h1 { font-size: 24px; line-height: 1.35; margin: 0 0 10px; font-weight: 800; }
+  .site .lead { font-size: 14px; line-height: 1.75; color: var(--s-ink2); margin: 0 0 14px; }
+  .howto { border: 1px solid var(--s-border); border-radius: 10px; background: var(--s-surface); padding: 12px 14px; margin: 0 0 12px; }
+  .howto-h { font-size: 11.5px; letter-spacing: 0.08em; color: var(--s-faint); font-weight: 700; margin: 0 0 6px; }
+  .howto ul { list-style: none; padding: 0; margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  .howto ul:last-child { margin-bottom: 0; }
+  .bets li { font-size: 13.5px; color: var(--s-ink2); }
+  .bets li b { color: var(--s-ink); margin-left: 5px; font-weight: 700; }
+  .ranks li { font-size: 13.5px; color: var(--s-ink2); display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+  .rk { font-style: normal; display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; border-radius: 5px; font-family: "Big Shoulders Display", sans-serif; font-weight: 800; font-size: 14px; color: #10141a; }
+  .rk.a { background: #f2a93b; } .rk.b { background: #8ea1c9; } .rk.c { background: #767a84; }
+  .tracks { font-size: 12px; line-height: 1.8; color: var(--s-faint); margin: 0; }
+  #chkj-board { border-top: 1px solid var(--s-border); margin-top: 18px; }
+  #chkj-board .board-header .brand { display: none; }
+  #chkj-board .wrap { padding-top: 16px; }
+  .site-links { max-width: 880px; margin: 0 auto; padding: 4px 16px 40px; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; }
+  .site-links a { color: var(--s-faint); text-decoration: none; }
+</style>
 </head>
-<body style="margin:0;background:#f6f4ee;color:#5b5a52;font-family:-apple-system,'Hiragino Sans',sans-serif;">
-<p style="padding:40px 16px;text-align:center;">読み込み中…</p>
-<script src="https://maoseixjuavijzsegpty.supabase.co/functions/v1/chihou-keiba-jidouka-board-app"></script>
+<body>
+  <header class="site">
+    <p class="eyebrow">地方競馬OS</p>
+    <h1>地方競馬 全レースの予想と結果</h1>
+    <p class="lead">地方競馬の全レースの予想を発走前に公開し、結果と回収率を毎日自動で記録。</p>
+    <div class="howto">
+      <p class="howto-h">買い方（1点100円）</p>
+      <ul class="bets">
+        <li><span>単勝</span><b>◎</b></li>
+        <li><span>複勝</span><b>◎</b></li>
+        <li><span>ワイド</span><b>◎-○</b></li>
+        <li><span>3連複</span><b>◎-○-▲</b></li>
+      </ul>
+      <p class="howto-h">自信度</p>
+      <ul class="ranks">
+        <li><i class="rk a">A</i>高め</li>
+        <li><i class="rk b">B</i>普通</li>
+        <li><i class="rk c">C</i>低め（複勝のみ）</li>
+      </ul>
+    </div>
+    <p class="tracks">門別競馬・盛岡競馬・水沢競馬・浦和競馬・船橋競馬・大井競馬・川崎競馬・金沢競馬・笠松競馬・名古屋競馬・園田競馬・姫路競馬・高知競馬・佐賀競馬（帯広は対象外）</p>
+  </header>
+
+  <div id="chkj-board"><p style="padding:40px 16px;text-align:center;color:var(--s-faint);">読み込み中…</p></div>
+
+  <footer class="site-links"><a href="about.html">運営者情報</a><a href="contact.html">お問い合わせ</a><a href="privacy.html">プライバシーポリシー</a></footer>
+
+  <script src="https://maoseixjuavijzsegpty.supabase.co/functions/v1/chihou-keiba-jidouka-board-app"></script>
 </body>
 </html>
