@@ -29,6 +29,9 @@
   #chkj-board .wrap { padding-top: 16px; }
   .site-links { max-width: 880px; margin: 0 auto; padding: 4px 16px 40px; display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; }
   .site-links a { color: var(--s-faint); text-decoration: none; }
+  .arc-link { display: inline-flex; align-items: center; gap: 6px; margin: 12px 0 0; padding: 6px 14px; border-radius: 100px; border: 1.5px solid #b9791c; color: #b9791c; background: var(--s-surface); font-size: 13px; font-weight: 700; text-decoration: none; }
+  .arc-link::after { content: "›"; font-size: 16px; line-height: 1; }
+  @media (prefers-color-scheme: dark) { .arc-link { border-color: #f2a93b; color: #f2a93b; } }
 </style>
 </head>
 <body>
@@ -52,6 +55,7 @@
       </ul>
     </div>
     <p class="tracks">門別競馬・盛岡競馬・水沢競馬・浦和競馬・船橋競馬・大井競馬・川崎競馬・金沢競馬・笠松競馬・名古屋競馬・園田競馬・姫路競馬・高知競馬・佐賀競馬（帯広は対象外）</p>
+    <a class="arc-link" href="archive/">過去の予想と結果</a>
   </header>
 
   <div id="chkj-board"><p style="padding:40px 16px;text-align:center;color:var(--s-faint);">読み込み中…</p></div>
